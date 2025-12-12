@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%= title %></title>
+    
+    <!-- SEO Meta Tags -->
+    <meta name="description" content="Contact LiberTea Manufacturing PLC for B2B inquiries, distributor partnerships, export information, or wholesale pricing.">
+    <meta name="keywords" content="contact LiberTea, B2B inquiry, export Ethiopia, wholesale tea, distributor partnership">
+    
+    <!-- Styles -->
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Structured Data -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "ContactPage",
+        "name": "Contact LiberTea Manufacturing PLC",
+        "description": "Contact page for business inquiries about Ethiopian wellness elixirs",
+        "url": "https://libertea.pro.et/contact"
+    }
+    </script>
+    
+    <style>
+        /* Contact Page Specific Styles */
+        .contact-header {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            color: white;
+            padding: 100px 0 60px;
+            text-align: center;
+        }
+        
+        .contact-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            padding: 60px 0;
+        }
+        
+        .contact-form {
+            background: white;
+            padding: 40px;
+            border-radius: var(--border-radius);
+            box-shadow: var(--box-shadow);
+        }
+        
+        .form-group {
+            margin-bottom: 25px;
+        }
+        
+        .form-label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: var(--primary);
+        }
+        
+        .form-control {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid var(--light-gray);
+            border-radius: 8px;
+            font-size: 16px;
+            transition: var(--transition);
+        }
+        
+        .form-control:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(26, 58, 108, 0.1);
+        }
+        
+        textarea.form-control {
+            min-height: 150px;
+            resize: vertical;
+        }
+        
+        .inquiry-type-buttons {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-top: 10px;
+        }
+        
+        .type-btn {
+            padding: 10px 20px;
+            background: var(--light);
+            border: 2px solid var(--light-gray);
+            border-radius: 50px;
+            cursor: pointer;
+            transition: var(--transition);
+            font-weight: 500;
+        }
+        
+        .type-btn:hover,
+        .type-btn.active {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+        
+        .contact-info {
+            background: var(--light);
+            padding: 40px;
+            border-radius: var(--border-radius);
+        }
+        
+        .info-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 20px;
+            margin-bottom: 30px;
+            padding-bottom: 30px;
+            border-bottom: 1px solid var(--light-gray);
+        }
+        
+        .info-icon {
+            width: 50px;
+            height: 50px;
+            background: var(--primary);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            flex-shrink: 0;
+        }
+        
+        .business-hours {
+            background: white;
+            padding: 25px;
+            border-radius: var(--border-radius);
+            margin-top: 30px;
+            box-shadow: var(--box-shadow);
+        }
+        
+        .success-message {
+            background: #d4edda;
+            color: #155724;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 30px;
+            display: none;
+        }
+        
+        .error-message {
+            background: #f8d7da;
+            color: #721c24;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 30px;
+            display: none;
+        }
+        
+        @media (max-width: 992px) {
+            .contact-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .contact-form,
+            .contact-info {
+                padding: 30px;
+            }
+        }
+        
+        @media (max-width: 576px) {
+            .contact-header h1 {
+                font-size: 2.2rem;
+            }
+            
+            .inquiry-type-buttons {
+                flex-direction: column;
+            }
+            
+            .type-btn {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <%- include('partials/header') %>
+    
+    <!-- Header -->
+    <section class="contact-header">
+        <div class="container">
+            <h1>Contact LiberTea Manufacturing PLC</h1>
+            <p>Get in touch for B2B inquiries, distributor partnerships, or export information</p>
+        </div>
+    </section>
+    
+    <!-- Main Content -->
+    <div class="container">
+        <!-- Success/Error Messages -->
+        <div id="successMessage" class="success-message">
+            <i class="fas fa-check-circle"></i> <strong>Thank you!</strong> Your message has been sent successfully.
+        </div>
+        
+        <div id="errorMessage" class="error-message">
+            <i class="fas fa-exclamation-triangle"></i> <strong>Error:</strong> <span id="errorText"></span>
+        </div>
+        
+        <!-- Contact Form & Info -->
+        <div class="contact-container">
+            <!-- Contact Form -->
+            <div class="contact-form">
+                <h2>Send us a Message</h2>
+                <form id="contactForm">
+                    <div class="form-group">
+                        <label for="name" class="form-label">Full Name *</label>
+                        <input type="text" id="name" name="name" class="form-control" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="email" class="form-label">Email Address *</label>
+                        <input type="email" id="email" name="email" class="form-control" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="company" class="form-label">Company Name</label>
+                        <input type="text" id="company" name="company" class="form-control">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="country" class="form-label">Country *</label>
+                        <select id="country" name="country" class="form-control" required>
+                            <option value="">Select your country</option>
+                            <option value="ET">Ethiopia</option>
+                            <option value="US">United States</option>
+                            <option value="GB">United Kingdom</option>
+                            <option value="AE">United Arab Emirates</option>
+                            <option value="SA">Saudi Arabia</option>
+                            <option value="QA">Qatar</option>
+                            <option value="DE">Germany</option>
+                            <option value="FR">France</option>
+                            <option value="IT">Italy</option>
+                            <option value="ES">Spain</option>
+                            <option value="other">Other</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label">Inquiry Type *</label>
+                        <div class="inquiry-type-buttons">
+                            <button type="button" class="type-btn active" data-type="b2b">B2B Inquiry</button>
+                            <button type="button" class="type-btn" data-type="distributor">Distributor</button>
+                            <button type="button" class="type-btn" data-type="samples">Request Samples</button>
+                            <button type="button" class="type-btn" data-type="export">Export Info</button>
+                            <button type="button" class="type-btn" data-type="other">Other</button>
+                        </div>
+                        <input type="hidden" id="inquiryType" name="inquiryType" value="b2b">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="message" class="form-label">Message *</label>
+                        <textarea id="message" name="message" class="form-control" required></textarea>
+                    </div>
+                    
+                    <button type="submit" class="btn btn-primary" style="width: 100%; padding: 15px;">
+                        <i class="fas fa-paper-plane"></i> Send Message
+                    </button>
+                </form>
+            </div>
+            
+            <!-- Contact Information -->
+            <div class="contact-info">
+                <h2>Contact Information</h2>
+                
+                <div class="info-item">
+                    <div class="info-icon">
+                        <i class="fas fa-map-marker-alt"></i>
+                    </div>
+                    <div>
+                        <h3>Our Location</h3>
+                        <p>Addis Ababa, Ethiopia</p>
+                        <p><small>Export-focused manufacturing facility</small></p>
+                    </div>
+                </div>
+                
+                <div class="info-item">
+                    <div class="info-icon">
+                        <i class="fas fa-envelope"></i>
+                    </div>
+                    <div>
+                        <h3>Email Us</h3>
+                        <p><strong>B2B Inquiries:</strong> b2b@libertea.pro.et</p>
+                        <p><strong>General:</strong> info@libertea.pro.et</p>
+                        <p><strong>Export Support:</strong> export@libertea.pro.et</p>
+                    </div>
+                </div>
+                
+                <div class="info-item">
+                    <div class="info-icon">
+                        <i class="fas fa-phone"></i>
+                    </div>
+                    <div>
+                        <h3>Call Us</h3>
+                        <p><strong>Ethiopia:</strong> +251 923 869 600</p>
+                        <p><strong>WhatsApp:</strong> +251 967 426 188</p>
+                        <p><small>Available 9:00 AM - 5:00 PM EAT</small></p>
+                    </div>
+                </div>
+                
+                <!-- Business Hours -->
+                <div class="business-hours">
+                    <h3><i class="fas fa-clock"></i> Business Hours</h3>
+                    <div style="margin-top: 15px;">
+                        <p><strong>Monday - Friday:</strong> 9:00 AM - 6:00 PM EAT</p>
+                        <p><strong>Saturday:</strong> 10:00 AM - 2:00 PM EAT</p>
+                        <p><strong>Sunday:</strong> Closed</p>
+                    </div>
+                </div>
+                
+                <!-- Export Focus -->
+                <div style="margin-top: 30px; padding: 20px; background: white; border-radius: var(--border-radius);">
+                    <h3><i class="fas fa-globe"></i> Export Focus</h3>
+                    <p>We specialize in B2B exports to:</p>
+                    <ul style="margin-top: 10px; padding-left: 20px;">
+                        <li>UAE & Gulf Countries</li>
+                        <li>European Union</li>
+                        <li>United States</li>
+                        <li>Global Distribution</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <%- include('partials/footer') %>
+    
+    <!-- JavaScript for Contact Form -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Inquiry type buttons
+            const typeButtons = document.querySelectorAll('.type-btn');
+            const inquiryTypeInput = document.getElementById('inquiryType');
+            
+            typeButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    // Remove active class from all buttons
+                    typeButtons.forEach(btn => btn.classList.remove('active'));
+                    
+                    // Add active class to clicked button
+                    this.classList.add('active');
+                    
+                    // Update hidden input value
+                    inquiryTypeInput.value = this.dataset.type;
+                });
+            });
+            
+            // Form submission
+            const contactForm = document.getElementById('contactForm');
+            const successMessage = document.getElementById('successMessage');
+            const errorMessage = document.getElementById('errorMessage');
+            const errorText = document.getElementById('errorText');
+            
+            contactForm.addEventListener('submit', async function(e) {
+                e.preventDefault();
+                
+                // Get form data
+                const formData = {
+                    name: document.getElementById('name').value,
+                    email: document.getElementById('email').value,
+                    company: document.getElementById('company').value,
+                    country: document.getElementById('country').value,
+                    inquiryType: inquiryTypeInput.value,
+                    message: document.getElementById('message').value
+                };
+                
+                // Show loading state
+                const submitBtn = contactForm.querySelector('button[type="submit"]');
+                const originalText = submitBtn.innerHTML;
+                submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Sending...';
+                submitBtn.disabled = true;
+                
+                try {
+                    // Send to server (we'll implement this backend later)
+                    const response = await fetch('/api/contact', {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json',
+                        },
+                        body: JSON.stringify(formData)
+                    });
+                    
+                    const result = await response.json();
+                    
+                    if (result.success) {
+                        // Show success message
+                        successMessage.style.display = 'block';
+                        errorMessage.style.display = 'none';
+                        
+                        // Reset form
+                        contactForm.reset();
+                        inquiryTypeInput.value = 'b2b';
+                        
+                        // Reset type buttons
+                        typeButtons.forEach(btn => {
+                            btn.classList.remove('active');
+                            if (btn.dataset.type === 'b2b') {
+                                btn.classList.add('active');
+                            }
+                        });
+                        
+                        // Scroll to success message
+                        successMessage.scrollIntoView({ behavior: 'smooth' });
+                        
+                        // Hide success message after 5 seconds
+                        setTimeout(() => {
+                            successMessage.style.display = 'none';
+                        }, 5000);
+                    } else {
+                        // Show error message
+                        errorText.textContent = result.message || 'An error occurred';
+                        errorMessage.style.display = 'block';
+                        successMessage.style.display = 'none';
+                    }
+                } catch (error) {
+                    // Show error message
+                    errorText.textContent = 'Network error. Please try again.';
+                    errorMessage.style.display = 'block';
+                    successMessage.style.display = 'none';
+                } finally {
+                    // Reset button
+                    submitBtn.innerHTML = originalText;
+                    submitBtn.disabled = false;
+                }
+            });
+            
+            // Country select enhancement
+            const countrySelect = document.getElementById('country');
+            if (countrySelect) {
+                // Add more countries
+                const countries = {
+                    "ET": "Ethiopia",
+                    "US": "United States",
+                    "GB": "United Kingdom",
+                    "AE": "United Arab Emirates",
+                    "SA": "Saudi Arabia",
+                    "QA": "Qatar",
+                    "DE": "Germany",
+                    "FR": "France",
+                    "IT": "Italy",
+                    "ES": "Spain",
+                    "CA": "Canada",
+                    "AU": "Australia",
+                    "IN": "India",
+                    "CN": "China",
+                    "JP": "Japan",
+                    "KR": "South Korea",
+                    "SG": "Singapore",
+                    "ZA": "South Africa",
+                    "NG": "Nigeria",
+                    "KE": "Kenya"
+                };
+                
+                // Clear existing options except first
+                while (countrySelect.options.length > 1) {
+                    countrySelect.remove(1);
+                }
+                
+                // Add country options
+                Object.entries(countries).forEach(([code, name]) => {
+                    const option = new Option(name, code);
+                    countrySelect.add(option);
+                });
+                
+                // Add "Other" at the end
+                const otherOption = new Option("Other Country", "other");
+                countrySelect.add(otherOption);
+            }
+        });
+    </script>
+</body>
+</html>

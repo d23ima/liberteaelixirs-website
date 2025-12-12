@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <!-- Primary Meta Tags -->
+    <title><%= title || 'LiberTea Manufacturing PLC' %></title>
+    <meta name="description" content="<%= description || 'Premium Ethiopian wellness elixirs combining ancient wisdom with modern nutritional science. Exporting globally from Ethiopia.' %>">
+    <meta name="keywords" content="<%= keywords || 'Ethiopian tea, organic elixirs, wellness products, export from Ethiopia, herbal supplements, premium tea, Ethiopian superfoods, LiberTea, business to business export' %>">
+    
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://libertea.pro.et<%= currentPath || '/' %>">
+    <meta property="og:title" content="<%= title || 'LiberTea Manufacturing PLC | Premium Ethiopian Wellness Elixirs' %>">
+    <meta property="og:description" content="<%= description || 'Exporting premium Ethiopian organic wellness elixirs globally. 100% organic, tax-free exports.' %>">
+    <meta property="og:image" content="/images/og-image.jpg">
+    
+    <!-- Twitter -->
+    <meta property="twitter:card" content="summary_large_image">
+    <meta property="twitter:url" content="https://libertea.pro.et<%= currentPath || '/' %>">
+    <meta property="twitter:title" content="<%= title || 'LiberTea Manufacturing PLC | Premium Ethiopian Wellness Elixirs' %>">
+    <meta property="twitter:description" content="<%= description || 'Exporting premium Ethiopian organic wellness elixirs globally.' %>">
+    <meta property="twitter:image" content="/images/og-image.jpg">
+    
+    <!-- Canonical URL -->
+    <link rel="canonical" href="https://libertea.pro.et<%= currentPath || '/' %>">
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="/images/favicon.ico">
+    
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Montserrat:wght@700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- CSS -->
+    <link rel="stylesheet" href="/css/style.css">
+    
+    <!-- Page-specific CSS -->
+    <%= if (pageStyles && pageStyles.trim()) { %>
+        <style></style>
+         <%= pageStyles || '' %>
+        </style>
+    <% } %>
+    
+    <!-- Structured Data for SEO -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "Organization",
+        "name": "LiberTea Manufacturing PLC",
+        "url": "https://libertea.pro.et",
+        "logo": "https://libertea.pro.et/images/logo.png",
+        "description": "Premium Ethiopian wellness elixirs manufacturer and exporter",
+        "address": {
+            "@type": "PostalAddress",
+            "streetAddress": "Addis Ababa",
+            "addressLocality": "Addis Ababa",
+            "addressCountry": "Ethiopia"
+        },
+        "contactPoint": {
+            "@type": "ContactPoint",
+            "telephone": "+251-XXX-XXX-XXX",
+            "contactType": "Customer Service",
+            "email": "info@libertea.pro.et"
+        }
+    }
+    </script>
+</head>
+<body>
+    <main></main>
+    <!-- Header -->
+    <%= include('partials/header') %>
+    
+    <!-- Main Content -->
+    </main class="main-content">
+        <% body %>
+    </main>
+    
+    <!-- Footer -->
+    <%- include('partials/footer') %>
+    
+    <!-- JavaScript Files -->
+    <script src="/js/main.js"></script>
+    <script src="/js/responsive.js"></script>
+    
+    <!-- Page-specific JavaScript -->
+    <% if (pageScripts) { %>
+        <script>
+          <%= pageScripts || '' %>
+        </script>
+    <% } %>
+</body>
+</html>
